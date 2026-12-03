@@ -811,3 +811,207 @@ h1 {
     }
 
 }
+
+
+/* =====================================
+   CONFIRMACION DE ASISTENCIA
+===================================== */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Panel desplegable */
+
+.confirmation-panel {
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0 15px;
+    margin-top: 0;
+
+    background: #edf4f6;
+    border-radius: 18px;
+
+    transition:
+        max-height .5s ease,
+        opacity .4s ease,
+        padding .4s ease,
+        margin .4s ease;
+}
+
+.confirmation-panel.active {
+    max-height: 430px;
+    opacity: 1;
+    padding: 22px 15px;
+    margin-top: 5px;
+}
+
+/* Mensaje */
+
+.confirmation-message {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 auto 20px;
+}
+
+/* Selector de personas */
+
+.people-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.people-label {
+    color: var(--blue-dark);
+    font-size: 13px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+/* Barra vertical */
+
+.slider-container {
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--blue-dark);
+    font: bold 12px Arial, sans-serif;
+}
+
+#peopleCount {
+    writing-mode: vertical-lr;
+    direction: rtl;
+
+    width: 25px;
+    height: 90px;
+
+    accent-color: var(--blue-dark);
+    cursor: pointer;
+}
+
+/* Número seleccionado */
+
+.people-result {
+    margin: 5px 0 15px;
+
+    color: var(--blue-dark);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.people-result strong {
+    font-size: 30px;
+}
+
+/* Botones de confirmación */
+
+.confirmation-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+#confirmButton,
+#sendButton {
+    cursor: pointer;
+    border: none;
+    font-family: Arial, sans-serif;
+}
+
+#confirmButton {
+    width: 100%;
+}
+
+#confirmButton.expanded {
+    animation: none;
+    background: #218c68;
+    box-shadow: 0 6px 18px rgba(33, 140, 104, .25);
+}
+
+#confirmButton.expanded:hover {
+    background: #187553;
+}
+
+/* Enviar WhatsApp */
+
+.send-button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+
+    background: #218c68;
+    box-shadow: none;
+
+    font-size: 13px;
+}
+
+.send-button:hover {
+    background: #187553;
+}
+
+/* Cancelar */
+
+.cancel-button {
+    flex: 0 0 auto;
+    width: auto;
+
+    border: none;
+    cursor: pointer;
+
+    color: white;
+    background: #b89478;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.cancel-button:hover {
+    background: #a47e63;
+}
+
+/* Transiciones */
+
+#confirmButton,
+.cancel-button,
+.send-button {
+    transition: all .3s ease;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 420px) {
+
+    .confirmation-panel {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .confirmation-panel.active {
+        padding: 20px 12px;
+    }
+
+    .confirmation-buttons {
+        gap: 7px;
+    }
+
+    .send-button {
+        font-size: 12px;
+        padding: 12px 10px;
+    }
+
+    .cancel-button {
+        padding: 12px 10px;
+    }
+
+}
