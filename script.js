@@ -1,8 +1,8 @@
 
-// =================================
-// CUENTA REGRESIVA DE ROMAN
-// Fecha estimada: 7 de marzo de 2027
-// =================================
+/* =================================
+   CUENTA REGRESIVA DE ROMAN
+   Fecha estimada: 7 de marzo de 2027
+================================= */
 
 const birthDate = new Date("2027-03-07T00:00:00");
 
@@ -17,7 +17,6 @@ function updateCountdown() {
     const secondsElement = document.getElementById("seconds");
 
     if (!daysElement || !hoursElement || !minutesElement || !secondsElement) {
-        console.error("No se encontraron los elementos del contador.");
         return;
     }
 
@@ -49,8 +48,100 @@ function updateCountdown() {
     secondsElement.textContent = String(seconds).padStart(2, "0");
 }
 
-// Actualizar inmediatamente
+
+/* =================================
+   CONFIRMACION DE ASISTENCIA
+================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const confirmButton = document.getElementById("confirmButton");
+    const confirmationPanel = document.getElementById("confirmationPanel");
+
+    const peopleCount = document.getElementById("peopleCount");
+    const peopleNumber = document.getElementById("peopleNumber");
+    const peopleText = document.getElementById("peopleText");
+
+    const sendButton = document.getElementById("sendButton");
+    const cancelButton = document.getElementById("cancelButton");
+
+    if (!confirmButton || !confirmationPanel || !peopleCount ||
+        !peopleNumber || !peopleText || !sendButton || !cancelButton) {
+        console.error("No se encontraron los elementos de confirmación.");
+        return;
+    }
+
+    /* Desplegar apartado */
+
+    confirmButton.addEventListener("click", function () {
+
+        confirmationPanel.classList.add("active");
+        confirmButton.classList.add("expanded");
+
+        confirmButton.textContent = "💙 ¡Gracias por acompañarnos!";
+        confirmButton.disabled = true;
+        confirmButton.style.cursor = "default";
+
+    });
+
+    /* Actualizar cantidad de personas */
+
+    peopleCount.addEventListener("input", function () {
+
+        const cantidad = Number(peopleCount.value);
+
+        peopleNumber.textContent = cantidad;
+        peopleText.textContent = cantidad === 1 ? "persona" : "personas";
+
+    });
+
+    /* Enviar confirmación por WhatsApp */
+
+    sendButton.addEventListener("click", function () {
+
+        const cantidad = Number(peopleCount.value);
+
+        const mensaje =
+            `Hola, confirmo mi asistencia al Baby Shower de Román. ` +
+            `¡Gracias por la invitación! somos ${cantidad} personas`;
+
+        const numeroWhatsApp = "526245835694";
+
+        const enlace =
+            "https://wa.me/" + numeroWhatsApp +
+            "?text=" + encodeURIComponent(mensaje);
+
+        window.open(enlace, "_blank");
+
+    });
+
+    /* Cancelar y restaurar diseño original */
+
+    cancelButton.addEventListener("click", function () {
+
+        confirmationPanel.classList.remove("active");
+
+        confirmButton.classList.remove("expanded");
+
+        confirmButton.textContent = "💬 Confirmar asistencia";
+
+        confirmButton.disabled = false;
+        confirmButton.style.cursor = "pointer";
+
+        peopleCount.value = 1;
+
+        peopleNumber.textContent = "1";
+        peopleText.textContent = "persona";
+
+    });
+
+});
+
+
+/* =================================
+   INICIAR CUENTA REGRESIVA
+================================= */
+
 updateCountdown();
 
-// Actualizar cada segundo
 setInterval(updateCountdown, 1000);
